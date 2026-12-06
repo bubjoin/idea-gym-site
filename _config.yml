@@ -1,0 +1,17 @@
+title: idea-gym
+description: 발상을 단련하는 체육관. 매일 한 문제씩, 약상향으로.
+lang: ko
+markdown: kramdown
+kramdown:
+  input: GFM
+  parse_block_html: true
+  syntax_highlighter: rouge
+plugins:
+  - jekyll-relative-links
+  - jekyll-optional-front-matter
+  - jekyll-readme-index
+  - jekyll-titles-from-headings
+  - jekyll-default-layout
+relative_links:
+  enabled: true
+  collections: false

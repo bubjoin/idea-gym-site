@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title and page.url != "/" %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ site.description }}">
+<style>
+  :root {
+    --bg: #fbfaf7; --fg: #1f2328; --muted: #6a6f76; --line: #e4e1da;
+    --card: #ffffff; --accent: #c2410c; --accent-soft: #fff1e8; --code: #f3f1ec; --link: #0b63c6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #15171a; --fg: #e8e6e3; --muted: #9aa0a6; --line: #2c3036;
+      --card: #1c1f23; --accent: #fb923c; --accent-soft: #2a1d14; --code: #23272c; --link: #6cb6ff; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+    font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    word-break: keep-all; overflow-wrap: anywhere; }
+  .top { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .top div { max-width: 780px; margin: 0 auto; padding: 10px 16px; display: flex; gap: 16px; align-items: center; }
+  .top a { color: var(--fg); text-decoration: none; font-weight: 700; }
+  .top .home { color: var(--accent); }
+  main { max-width: 780px; margin: 0 auto; padding: 24px 16px 80px; }
+  h1 { font-size: 1.7rem; line-height: 1.3; margin: .4em 0 .6em; }
+  h2 { font-size: 1.3rem; margin: 2em 0 .6em; padding-bottom: .3em; border-bottom: 1px solid var(--line); }
+  h3 { font-size: 1.1rem; margin: 1.6em 0 .5em; }
+  a { color: var(--link); text-underline-offset: 2px; }
+  blockquote { margin: 1em 0; padding: .6em 1em; border-left: 4px solid var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0; }
+  blockquote p { margin: .3em 0; }
+  code { background: var(--code); padding: .1em .35em; border-radius: 5px; font-size: .9em;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  pre { background: var(--code); padding: 12px 14px; border-radius: 10px; overflow-x: auto; line-height: 1.5; }
+  pre code { background: none; padding: 0; }
+  .table-wrap { overflow-x: auto; margin: 1em 0; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  th { background: var(--code); white-space: nowrap; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 0 14px; margin: .7em 0; }
+  details[open] { padding-bottom: 6px; }
+  summary { cursor: pointer; padding: 10px 0; font-weight: 600; }
+  hr { border: 0; border-top: 1px solid var(--line); margin: 2em 0; }
+  img { max-width: 100%; }
+  .foot { color: var(--muted); font-size: .85rem; margin-top: 3em; }
+</style>
+</head>
+<body>
+<nav class="top"><div>
+  <a class="home" href="{{ '/' | relative_url }}">🥊 idea-gym</a>
+  <a href="{{ '/guide/01-원칙.html' | relative_url }}">원칙</a>
+  <a href="{{ '/guide/05-문법/' | relative_url }}">개념 교재</a>
+</div></nav>
+<main>
+{{ content }}
+<p class="foot">링크 중 백준 문제, 기록 버튼, 개념 교재는 새 탭으로 열린다. ◀ ▶ 🏠는 이 탭에서 이동한다.</p>
+</main>
+<script>
+  // 표가 넓으면 옆으로 밀어 볼 수 있게
+  document.querySelectorAll("main table").forEach(t => {
+    const w = document.createElement("div"); w.className = "table-wrap";
+    t.parentNode.insertBefore(w, t); w.appendChild(t);
+  });
+  // 새 탭 규칙: 바깥 사이트, 처음 화면에서 여는 도움 페이지, 문제 페이지에서 여는 교재
+  const here = location.pathname;
+  const base = "{{ '/' | relative_url }}";
+  const isHome = here === base || here === base + "index.html" || here + "/" === base;
+  const isProblem = here.includes("/%EB%AC%B8%EC%A0%9C/") || here.includes("/문제/");
+  document.querySelectorAll("main a[href]").forEach(a => {
+    const t = a.textContent;
+    if (/[◀▶🏠]/.test(t)) return;
+    let u; try { u = new URL(a.href, location.href); } catch (e) { return; }
+    const path = decodeURIComponent(u.pathname);
+    const outside = u.host !== location.host;
+    const fromHome = isHome && path.includes("/문제/");
+    const toGuide = isProblem && path.includes("/guide/");
+    if (outside || fromHome || toGuide) { a.target = "_blank"; a.rel = "noopener"; }
+  });
+</script>
+</body>
+</html>
