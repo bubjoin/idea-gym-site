@@ -4,7 +4,6 @@ lang: ko
 markdown: kramdown
 kramdown:
   input: GFM
-  parse_block_html: true
   syntax_highlighter: rouge
 plugins:
   - jekyll-relative-links
